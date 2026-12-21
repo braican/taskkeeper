@@ -1,11 +1,16 @@
 import type { NextConfig } from 'next';
+import { POCKETBASE_URL } from './src/lib/pocketbase-url';
+
+const pocketbaseUrl = new URL(POCKETBASE_URL);
 
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'taskkeeper.pockethost.io',
+        protocol: pocketbaseUrl.protocol === 'http:' ? 'http' : 'https',
+        hostname: pocketbaseUrl.hostname,
+        port: pocketbaseUrl.port,
+        pathname: '/api/files/**',
       },
     ],
   },
