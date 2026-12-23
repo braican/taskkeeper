@@ -1,0 +1,9 @@
+# Static assets are served without running the Worker, so the headers() in
+# next.config.ts don't reach them. Keep the security headers in sync.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable
