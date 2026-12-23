@@ -15,3 +15,8 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 
 certificates
+
+# Cloudflare
+/.open-next/
+/.wrangler/
+.dev.vars*
